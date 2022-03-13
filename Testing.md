@@ -1,4 +1,3 @@
-## Testing
 Berater has a few tools to make testing easier, and it plays nicely with [Timecop](https://github.com/travisjeffery/timecop).
 
 
