@@ -1,7 +1,7 @@
 Berater has a few tools to make testing easier, and it plays nicely with [Timecop](https://github.com/travisjeffery/timecop).
 
 
-### test_mode
+## test_mode
 Force all `.limit` calls to either pass or fail, without hitting Redis.  Berater itself is extensively tested to ensure functionality - you're welcome to retest the library, but by and large your test suite should bypass the internals and explicitly test pass/fail behavior using `Berater.test_mode`.  This will improve test performance and stability.
 
 
@@ -30,7 +30,7 @@ end
 ```
 
 
-### rspec
+## rspec
 rspec matchers and automatic flushing of Redis between examples.
 
 ```ruby
@@ -57,14 +57,14 @@ end
 ```
 
 
-### Unlimiter
+## Unlimiter
 A limiter which always succeeds.
 
 ```ruby
 limiter = Berater::Unlimiter.new
 ```
 
-### Inhibitor
+## Inhibitor
 A limiter which always fails.
 
 ```ruby
