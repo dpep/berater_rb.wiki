@@ -62,6 +62,10 @@ A limiter which always succeeds.
 
 ```ruby
 limiter = Berater::Unlimiter.new
+
+1_000_000.times do
+  limiter.limit { puts 'yay' }
+end
 ```
 
 ## Inhibitor
@@ -69,4 +73,6 @@ A limiter which always fails.
 
 ```ruby
 limiter = Berater::Inhibitor.new
+
+limiter.limit { never! } # raises Berater::Overloaded
 ```
