@@ -17,3 +17,15 @@ Berater(:key, 2, interval: 60) do
   # or do work twice per minute with a rate limiter
 end
 ```
+
+
+## Usage
+```ruby
+Berater(key, capacity, **opts, &block)
+```
+* `key` - name of limiter
+* `capacity` - maximum number of requests permitted
+* `opts`
+  * `interval` - how often the capacity limit resets, if it does (either number of seconds or a symbol: `:second`, `:minute`, `hour`)
+  * `redis` - a redis instance
+* `block` - optional block to execute if within limits
