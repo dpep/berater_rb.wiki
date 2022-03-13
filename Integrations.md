@@ -14,7 +14,7 @@ end
 ```
 
 ## Sidekiq
-[Sidekiq Ent](https://github.com/mperham/sidekiq/wiki/Ent-Rate-Limiting) provides a framework for applying limits to Sidekiq jobs and automatically reschedules workers to be retried when limits are exceeded.  Berater limiters can be used seamlessly within this framework by [registering](https://github.com/mperham/sidekiq/wiki/Ent-Rate-Limiting#custom-errors) its error class.
+[Sidekiq Ent](https://github.com/mperham/sidekiq/wiki/Ent-Rate-Limiting) provides a framework for applying limits to Sidekiq jobs and automatically reschedules workers when limits are exceeded.  Berater limiters can be used seamlessly within this framework by [registering](https://github.com/mperham/sidekiq/wiki/Ent-Rate-Limiting#custom-errors) its error class.
 
 ```ruby
 # config/initializers/sidekiq.rb
