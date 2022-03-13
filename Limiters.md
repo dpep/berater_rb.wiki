@@ -1,24 +1,5 @@
 ## Berater::Limiter
-The base class for all limiters.
-
-```ruby
-limiter = Berater(*)
-limiter.limit(**opts) do
-  # limited work
-end
-
-lock = limiter.limit
-# do work inline
-lock.release
-
-limiter.limit(cost: 2) do
-# do extra expensive work
-end
-
-limiter.limit(capacity: 3) do
-# do work within a new capacity limit
-end
-```
+The basic interface for all limiters.
 
 `.limit` - acquire a lock.  Raises a `Berater::Overloaded` error if limits have been exceeded.  When passed a block, it will execute the block unless the limit has been exceeded.  Otherwise it returns the lock, which should be released once completed.
 * `capacity` - override the limiter's capacity for this call
@@ -27,22 +8,40 @@ end
 `.utilization` - a Float representing how much capacity is being used, as a fraction of the limit.  Values >= 1 indicate that the limiter is overloaded and calls to `.limit` will fail.
 
 
+```ruby
+limiter.limit(**opts) do
+  # limited work
+end
+
+lock = limiter.limit
+# do work inline, then manually release lock
+lock.release
+
+limiter.limit(cost: 2) do
+# do extra expensive work
+end
+
+limiter.limit(capacity: 3) do
+# do work within a different capacity limit
+end
+```
+
 
 ## Berater::RateLimiter
-A [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) rate limiter.  Useful when you want to limit usage within a given time window, eg. 2 times per second.
+Useful when you want to limit usage within a given time window.  It uses the [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) algorithm and supports millisecond level granularity.
 
 ```ruby
 Berater::RateLimiter.new(key, capacity, interval, **opts)
 ```
 * `key` - name of limiter
 * `capacity` - maximum number of requests permitted
-* `interval` - how often the capacity limit resets.  Either number of seconds or a symbol: `:second`, `:minute`, `hour`
+* `interval` - how often the capacity limit resets.  Either number of seconds or a symbol: `:second`, `:minute`, `:hour`
 * `opts`
   * `redis` - a redis instance
 
-eg.
+eg. 2 times per second
 ```ruby
-limiter = Berater::RateLimiter.new(:key, 2, :second, redis: redis)
+limiter = Berater::RateLimiter.new(:key, 2, :second)
 limiter.limit do
   # do work, twice per second
 end
@@ -55,7 +54,7 @@ end
 
 
 ## Berater::ConcurrencyLimiter
-Useful to limit the amount of work done concurrently, ie. simultaneously.  eg. no more than 3 connections at once.
+Useful to limit the amount of work done concurrently, ie. simultaneously.
 
 ```ruby
 Berater::ConcurrencyLimiter.new(key, capacity, **opts)
@@ -66,15 +65,15 @@ Berater::ConcurrencyLimiter.new(key, capacity, **opts)
   * `timeout` - maximum seconds a lock may be held (optional, but recommended)
   * `redis` - a redis instance
 
-eg.
+eg. no more than 3 connections at once
 ```ruby
-limiter = Berater::ConcurrencyLimiter.new(:key, 3, redis: redis, timeout: 30)
+limiter = Berater::ConcurrencyLimiter.new(:key, 3, timeout: 30)
 limiter.limit do
   # allow only three simultaneous requests at a time, for no more than 30 seconds each
 end
 
 # or, more conveniently
-Berater(:key, 3) do
+Berater(:key, 3, timeout: 30) do
   ...
 end
 ```
