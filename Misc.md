@@ -8,7 +8,7 @@ Both enforce limits, but differ with respect to time and memory.  A rate limiter
 An [example](https://github.com/dpep/berater_rb/blob/master/spec/riddle_spec.rb) is worth a thousand words  :)
 
 
-### DSL
+## DSL
 Experimental...
 
 ```ruby
