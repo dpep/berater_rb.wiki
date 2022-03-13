@@ -21,8 +21,8 @@ limiter.limit(priority: 5) { ... } # low priority
 ```
 
 
-## Statsd / Datadog
-Capture key metrics like limiter usage and utilization.
+## Statsd
+Capture key metrics like limiter usage and utilization.  Currently supports Datadog with rich tagging.
 
 
 ```ruby
