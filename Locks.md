@@ -15,3 +15,5 @@ end
 # or inline
 lock = Berater(*).limit
 ```
+
+When limiters are used in block mode, locks can largely be ignored since `.release` is automatically called after the block executes.
