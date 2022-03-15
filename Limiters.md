@@ -27,34 +27,9 @@ end
 ```
 
 
-## Berater::RateLimiter
-Useful when you want to limit usage within a given time window.  It uses the [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) algorithm and supports millisecond level granularity.
-
-```ruby
-Berater::RateLimiter.new(key, capacity, interval, **opts)
-```
-* `key` - name of limiter
-* `capacity` - maximum number of requests permitted
-* `interval` - how often the capacity limit resets.  Either number of seconds or a symbol: `:second`, `:minute`, `:hour`
-* `opts`
-  * `redis` - a redis instance
-
-eg. 2 times per second
-```ruby
-limiter = Berater::RateLimiter.new(:key, 2, :second)
-limiter.limit do
-  # do work, twice per second
-end
-
-# or, more conveniently
-Berater(:key, 2, interval: :second) do
-  ...
-end
-```
-
 
 ## Berater::ConcurrencyLimiter
-Useful to limit the amount of work done concurrently, ie. simultaneously.
+Limit the amount of work done concurrently, ie. simultaneously.
 
 ```ruby
 Berater::ConcurrencyLimiter.new(key, capacity, **opts)
@@ -76,4 +51,55 @@ end
 Berater(:key, 3, timeout: 30) do
   ...
 end
+```
+
+
+
+## Berater::RateLimiter
+Useful when you want to limit usage within a given time window.  It uses the [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) algorithm and supports millisecond level granularity.
+
+```ruby
+Berater::RateLimiter.new(key, capacity, interval, **opts)
+```
+* `key` - name of limiter
+* `capacity` - maximum number of requests permitted
+* `interval` - how often the capacity limit resets.  Either number of seconds or a symbol: `:second`, `:minute`, `:hour`
+* `opts`
+  * `redis` - a redis instance
+
+eg. 2 times per second
+```ruby
+limiter = Berater::RateLimiter.new(:key, 2, :second)
+limiter.limit do
+  # do work, up to twice per second
+end
+
+# or, more conveniently
+Berater(:key, 2, interval: :second) do
+  ...
+end
+```
+
+
+
+## Unlimiter
+A limiter which always succeeds.
+
+```ruby
+limiter = Berater::Unlimiter.new
+
+1_000_000.times do
+  limiter.limit { puts 'yay' }
+end
+```
+
+
+
+## Inhibitor
+A limiter which always fails.
+
+```ruby
+limiter = Berater::Inhibitor.new
+
+limiter.limit { never! } # raises Berater::Overloaded
 ```
