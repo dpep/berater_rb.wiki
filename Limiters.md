@@ -28,7 +28,7 @@ end
 
 
 
-## Berater::ConcurrencyLimiter
+## ConcurrencyLimiter
 Limit the amount of work done concurrently, ie. simultaneously.
 
 ```ruby
@@ -54,7 +54,7 @@ end
 
 
 
-## Berater::RateLimiter
+## RateLimiter
 Useful when you want to limit usage within a given time window.  It uses the [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) algorithm and supports millisecond level granularity.
 
 ```ruby
