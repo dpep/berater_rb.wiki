@@ -47,32 +47,11 @@ describe 'MyTest' do
 end
 ```
 
-Or through `spec/spec_helper.rb`:
+Recommended setup in `spec/spec_helper.rb`:
 ```ruby
 require 'berater/rspec'
 
 RSpec.configure do |config|
   config.before { Berater.test_mode = :pass }
 end
-```
-
-
-## Unlimiter
-A limiter which always succeeds.
-
-```ruby
-limiter = Berater::Unlimiter.new
-
-1_000_000.times do
-  limiter.limit { puts 'yay' }
-end
-```
-
-## Inhibitor
-A limiter which always fails.
-
-```ruby
-limiter = Berater::Inhibitor.new
-
-limiter.limit { never! } # raises Berater::Overloaded
 ```
