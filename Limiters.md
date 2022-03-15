@@ -40,7 +40,6 @@ Berater::ConcurrencyLimiter.new(key, capacity, **opts)
   * `timeout` - maximum seconds a lock may be held (optional, but recommended)
   * `redis` - a redis instance
 
-eg. no more than 3 connections at once
 ```ruby
 limiter = Berater::ConcurrencyLimiter.new(:key, 3, timeout: 30)
 limiter.limit do
@@ -67,7 +66,6 @@ Berater::RateLimiter.new(key, capacity, interval, **opts)
 * `opts`
   * `redis` - a redis instance
 
-eg. 2 times per second
 ```ruby
 limiter = Berater::RateLimiter.new(:key, 2, :second)
 limiter.limit do
