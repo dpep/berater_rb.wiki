@@ -1,4 +1,4 @@
-All systems have limits, beyond which they tend to fail.  Berater makes working within these limits easier.
+All systems have limits, beyond which they tend to fail.  Berater makes working within these limits easy.
 
 
 ```ruby
