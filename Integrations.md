@@ -1,9 +1,6 @@
-## Rack / Rails
-See [rack-berater](https://github.com/dpep/rack-berater)
-
-
 ## Rails
-Convert limit errors into a HTTP [status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429)
+Convert limit errors into a HTTP [status code](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429).  Use [rack-berater](https://github.com/dpep/rack-berater) or handle it directly:
+
 
 ```ruby
 class ApplicationController < ActionController::Base
