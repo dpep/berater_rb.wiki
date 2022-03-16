@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
 
   def limit
     # limit users to 10 API calls per second
-    Berater("ingress_limiter:<user_id>", 10, :second) { yield }
+    Berater("ingress_limiter:#{user_id}", 10, :second) { yield }
   end
 end
 ```
