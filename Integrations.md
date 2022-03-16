@@ -4,8 +4,14 @@ Convert limit errors into a HTTP [status code](https://developer.mozilla.org/en-
 
 ```ruby
 class ApplicationController < ActionController::Base
-  rescue_from Berater::Overloaded do
-    head :too_many_requests
+  around_action :limit
+  rescue_from Berater::Overloaded { head :too_many_requests }
+
+  private
+
+  def limit
+    # limit users to 10 API calls per second
+    Berater("ingress_limiter:<user_id>", 10, :second) { yield }
   end
 end
 ```
