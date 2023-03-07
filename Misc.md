@@ -1,3 +1,20 @@
+## Mutex
+Synchronize work across systems using a mutex mixin.
+
+```ruby
+class Counter
+  include Berater::Mutex
+
+  def incr
+    synchronize { ... }
+  end
+
+  def incr_key(key)
+    synchronize(key) { ... }
+  end
+end
+```
+
 
 ## Riddle
 
