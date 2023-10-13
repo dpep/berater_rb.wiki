@@ -5,7 +5,7 @@ The basic interface for all limiters.
 * `capacity` - override the limiter's capacity for this call
 * `cost` - the relative cost of this piece of work, default is 1
 
-`.utilization` - a Float representing how much capacity is being used, as a fraction of the limit.  Values >= 1 indicate that the limiter is overloaded and calls to `.limit` will fail.
+`.utilization` - a Float representing how much capacity is being used, as a percentage of the limit (0-100).  A value of 100 indicates the limiter is overloaded and calls to `.limit` will fail.
 
 
 ```ruby
