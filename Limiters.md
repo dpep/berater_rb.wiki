@@ -55,7 +55,7 @@ end
 
 
 ## RateLimiter
-Useful when you want to limit usage within a given time window.  It uses the [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) algorithm and supports millisecond level granularity.
+Limit usage within a given time window.  It uses the [leaky bucket](https://en.wikipedia.org/wiki/Leaky_bucket) algorithm and supports millisecond level granularity.
 
 ```ruby
 Berater::RateLimiter.new(key, capacity, interval, **opts)
